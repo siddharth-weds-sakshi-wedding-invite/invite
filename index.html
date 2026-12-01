@@ -1,355 +1,735 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Siddharth weds Sakshi</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Siddharth & Sakshi</title>
+    <meta name="description" content="Smt. Komal & Sh. Mangal Krishna Kohli solicit your gracious presence on the auspicious occasion of the Wedding Ceremony of Siddharth with Sakshi on Sunday, 13th December, 2026.">
+    
+    <!-- Open Graph Meta Tags for clean WhatsApp & Social Sharing previews -->
+    <meta property="og:title" content="Wedding Invitation: Siddharth & Sakshi">
+    <meta property="og:description" content="Sunday, 13th December, 2026 at Botanix Nature Resort, Gurugram. You are cordially invited.">
+    <meta property="og:type" content="website">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <!-- Google Fonts: Great Vibes, Cormorant Garamond, Montserrat & Noto Serif Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
 
-body {
-    min-height: 100vh;
-    background: #eee5d9;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Cormorant Garamond', serif;
-    overflow: hidden;
-}
-
-.book-container {
-    width: min(90vw, 440px);
-    height: min(82vh, 620px);
-    perspective: 1800px;
-    position: relative;
-}
-
-.book {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-
-.page {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: #fffaf1;
-    border: 1px solid #d8c5a5;
-    border-radius: 5px;
-    padding: 38px 25px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    transform-origin: left center;
-    transition: transform 0.9s ease, z-index 0s 0.45s;
-    backface-visibility: hidden;
-    box-shadow: 0 8px 30px rgba(65,40,20,0.12);
-    overflow-y: auto;
-}
-
-.page::before {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border: 1px solid #c6a56d;
-    pointer-events: none;
-}
-
-.page.flipped {
-    transform: rotateY(-180deg);
-    pointer-events: none;
-}
-
-.page h1 {
-    font-family: 'Great Vibes', cursive;
-    color: #a47a42;
-    font-size: clamp(38px, 9vw, 55px);
-    font-weight: 400;
-    margin: 15px 0;
-}
-
-.page h2 {
-    font-size: 29px;
-    color: #765335;
-    font-weight: 500;
-    margin-bottom: 15px;
-}
-
-.page p {
-    color: #6d5a47;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    line-height: 2;
-    margin: 8px 0;
-    letter-spacing: 1px;
-}
-
-.ornament {
-    color: #b18a50;
-    font-size: 25px;
-    margin: 15px 0;
-}
-
-.names {
-    font-family: 'Great Vibes', cursive;
-    font-size: 43px;
-    color: #a47a42;
-    line-height: 1.5;
-}
-
-.event {
-    margin: 13px 0;
-    padding: 10px;
-    width: 100%;
-    border-bottom: 1px solid #e5d8c4;
-}
-
-.event h3 {
-    font-size: 22px;
-    color: #a47a42;
-    font-weight: 500;
-}
-
-.event p {
-    margin: 3px;
-}
-
-.controls {
-    position: absolute;
-    bottom: -65px;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-}
-
-.controls button {
-    border: 1px solid #a47a42;
-    background: #fffaf1;
-    color: #8a6338;
-    padding: 10px 22px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-.controls button:hover {
-    background: #a47a42;
-    color: white;
-}
-
-#pageNumber {
-    color: #806746;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-}
-
-.cover {
-    background: #f8eddf;
-}
-
-.cover .names {
-    font-size: 49px;
-}
-
-.footer {
-    position: absolute;
-    bottom: 28px;
-    color: #a47a42;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-@media(max-width: 480px) {
-    .book-container {
-        width: 88vw;
-        height: 70vh;
-    }
-
-    .page {
-        padding: 28px 22px;
-    }
-
-    .page h2 {
-        font-size: 25px;
-    }
-
-    .names {
-        font-size: 37px;
-    }
-
-    .controls {
-        bottom: -55px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="book-container">
-<div class="book" id="book">
-
-    <!-- PAGE 1: COVER -->
-    <section class="page cover">
-        <p>✧ SHREE GANESHAYA NAMAH ✧</p>
-        <div class="ornament">❋</div>
-        <h1>Wedding Invitation</h1>
-        <div class="names">
-            Siddharth<br>&<br>Sakshi
-        </div>
-        <div class="ornament">❋</div>
-        <p>WITH THE BLESSINGS OF OUR ELDERS</p>
-        <div class="footer">SAVE THE DATE</div>
-    </section>
-
-    <!-- PAGE 2: COUPLE -->
-    <section class="page">
-        <div class="ornament">❋</div>
-        <p>TOGETHER WITH THEIR FAMILIES</p>
-        <h1>Siddharth weds Sakshi</h1>
-        <div class="names">
-            Siddharth<br>&<br>Sakshi
-        </div>
-        <div class="ornament">❋</div>
-        <p>INVITE YOU TO CELEBRATE THEIR WEDDING</p>
-    </section>
-
-    <!-- PAGE 3: INVITATION -->
-    <section class="page">
-        <div class="ornament">❋</div>
-        <h2>A Celebration of Love</h2>
-        <p>
-            With immense joy and the blessings of our families,
-            we invite you to join us as we celebrate the
-            beginning of a beautiful new journey.
-        </p>
-        <h1>Siddharth & Sakshi</h1>
-        <p>
-            Your presence and blessings will make
-            our celebration even more special.
-        </p>
-        <div class="ornament">❋</div>
-    </section>
-
-    <!-- PAGE 4: EVENTS -->
-    <section class="page">
-        <div class="ornament">❋</div>
-        <h2>Wedding Celebrations</h2>
-
-        <div class="event">
-            <h3>Mehndi</h3>
-            <p>DAY 1 · 12 PM – 4 PM</p>
-        </div>
-
-        <div class="event">
-            <h3>Engagement & Sangeet</h3>
-            <p>DAY 1 · EVENING</p>
-        </div>
-
-        <div class="event">
-            <h3>Haldi</h3>
-            <p>DAY 2 · 8 AM – 11 AM</p>
-        </div>
-
-        <div class="event">
-            <h3>Wedding</h3>
-            <p>DAY 2 · EVENING</p>
-        </div>
-
-        <div class="ornament">❋</div>
-    </section>
-
-    <!-- PAGE 5: RSVP -->
-    <section class="page">
-        <div class="ornament">❋</div>
-        <h1>We Await Your Presence</h1>
-        <p>
-            Your love, blessings and presence
-            mean the world to us.
-        </p>
-        <div class="ornament">♡</div>
-        <h2>The Kohli Family</h2>
-        <p>WITH LOVE AND BEST WISHES</p>
-        <div class="names">S & S</div>
-    </section>
-
-</div>
-
-<div class="controls">
-    <button onclick="previousPage()">← BACK</button>
-    <span id="pageNumber">1 / 5</span>
-    <button onclick="nextPage()">NEXT →</button>
-</div>
-
-</div>
-
-<script>
-const pages = document.querySelectorAll('.page');
-const pageNumber = document.getElementById('pageNumber');
-
-let currentPage = 0;
-
-function updatePages() {
-    pages.forEach((page, index) => {
-        if (index < currentPage) {
-            page.classList.add('flipped');
-            page.style.zIndex = index + 1;
-        } else {
-            page.classList.remove('flipped');
-            page.style.zIndex = pages.length - index;
+    <style>
+        :root {
+            --bg-outer: #ebe5d8;
+            --bg-card: #FAF6EE;
+            --maroon: #5C1A1B;
+            --gold: #B8860B;
+            --gold-light: #D4AF37;
+            --ink: #2c221e;
+            --ink-muted: #574942;
         }
-    });
 
-    pageNumber.textContent =
-        `${Math.min(currentPage + 1, pages.length)} / ${pages.length}`;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-function nextPage() {
-    if (currentPage < pages.length) {
-        currentPage++;
-        updatePages();
-    }
-}
+        body {
+            background-color: var(--bg-outer);
+            color: var(--ink);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Subtle ambient radial gradient around the cards */
+            background-image: radial-gradient(circle at center, #f4efe4 0%, #dfd7c5 100%);
+        }
 
-function previousPage() {
-    if (currentPage > 0) {
-        currentPage--;
-        updatePages();
-    }
-}
+        /* Parchment Card Surface */
+        .invitation-card {
+            background-color: var(--bg-card);
+            background-image: 
+                radial-gradient(rgba(184, 134, 11, 0.045) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(246, 239, 224, 0.96) 100%);
+            background-size: 20px 20px, 100% 100%;
+            box-shadow: 
+                0 20px 50px -12px rgba(44, 34, 30, 0.18),
+                0 4px 16px -2px rgba(44, 34, 30, 0.08),
+                inset 0 0 60px rgba(226, 214, 191, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
 
-// Mobile swipe navigation
-let touchStartX = 0;
+        .cover-animate {
+            animation: gentleReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            opacity: 0;
+            transform: translateY(12px);
+        }
 
-document.getElementById('book').addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].screenX;
-});
+        @keyframes gentleReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-document.getElementById('book').addEventListener('touchend', e => {
-    let difference = e.changedTouches[0].screenX - touchStartX;
+        /* Scroll-reveal animation for the second card */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
 
-    if (difference < -50) nextPage();
-    if (difference > 50) previousPage();
-});
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-updatePages();
-</script>
+        /* Delicate bouncing animation for the scroll-down indicator */
+        @keyframes floatDown {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.75;
+            }
+            50% {
+                transform: translateY(6px);
+                opacity: 1;
+            }
+        }
 
+        .animate-scroll-cue {
+            animation: floatDown 2s ease-in-out infinite;
+        }
+
+        /* Typography Classes */
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+        }
+
+        .font-serif-classic {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-sans-clean {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .font-devanagari {
+            font-family: 'Noto Serif Devanagari', serif;
+        }
+
+        /* Color Utilities */
+        .text-maroon { color: var(--maroon); }
+        .text-gold { color: var(--gold); }
+        .text-ink { color: var(--ink); }
+        .text-ink-muted { color: var(--ink-muted); }
+        .border-gold { border-color: var(--gold); }
+        .border-maroon { border-color: var(--maroon); }
+
+        /* Double Gold Hairline Border Frame */
+        .outer-frame {
+            border: 1.5px solid var(--gold);
+            padding: 5px;
+            position: relative;
+        }
+
+        .inner-frame {
+            border: 1px solid rgba(184, 134, 11, 0.65);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Dotted Leader Lines for Schedule */
+        .schedule-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .schedule-dots {
+            flex-grow: 1;
+            border-bottom: 1.5px dotted rgba(92, 26, 27, 0.45);
+            margin: 0 10px;
+            position: relative;
+            top: -3px;
+        }
+
+        /* Subtle Interactive Buttons */
+        .action-btn {
+            transition: all 0.25s ease;
+        }
+        .action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(92, 26, 27, 0.15);
+        }
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Print Styles for Guests who wish to print the invite */
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .page-section {
+                min-height: auto !important;
+                padding: 0 !important;
+            }
+            #cover-section {
+                page-break-after: always;
+            }
+            .invitation-card {
+                opacity: 1 !important;
+                transform: none !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="px-3 sm:px-6">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: FULL-HEIGHT VERTICAL COVER PAGE                -->
+    <!-- ========================================================= -->
+    <section id="cover-section" class="page-section w-full min-h-screen flex flex-col items-center justify-center py-6 sm:py-10" aria-label="Wedding Invitation Cover">
+        <div class="invitation-card cover-animate w-full max-w-[650px] rounded-sm p-3 sm:p-5">
+            
+            <!-- Subtle Center Mandala Watermark -->
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.07]" aria-hidden="true">
+                <svg class="w-[460px] h-[460px] sm:w-[540px] sm:h-[540px] text-[#5C1A1B]" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+                    <circle cx="200" cy="200" r="175" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="200" cy="200" r="145" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="200" cy="200" r="110" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/>
+                    <circle cx="200" cy="200" r="75" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="200" cy="200" r="40" stroke="currentColor" stroke-width="1.5"/>
+                    <g stroke="currentColor" stroke-width="1">
+                        <path d="M200 10 C220 55, 220 95, 200 125 C180 95, 180 55, 200 10 Z"/>
+                        <path d="M200 390 C220 345, 220 305, 200 275 C180 305, 180 345, 200 390 Z"/>
+                        <path d="M10 200 C55 180, 95 180, 125 200 C95 220, 55 220, 10 200 Z"/>
+                        <path d="M390 200 C345 180, 305 180, 275 200 C305 220, 345 220, 390 200 Z"/>
+                        <path d="M65 65 C105 85, 135 115, 147 147 C115 135, 85 105, 65 65 Z"/>
+                        <path d="M335 335 C295 315, 265 285, 253 253 C285 265, 315 295, 335 335 Z"/>
+                        <path d="M335 65 C315 105, 285 135, 253 147 C265 115, 295 85, 335 65 Z"/>
+                        <path d="M65 335 C85 295, 115 265, 147 253 C135 285, 105 315, 65 335 Z"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Double-Bordered Gold & Maroon Frame -->
+            <div class="outer-frame">
+                <div class="inner-frame px-5 py-12 sm:px-12 sm:py-16 text-center flex flex-col items-center justify-between min-h-[540px] sm:min-h-[620px]">
+                    
+                    <!-- Soft Pastel Watercolor-Style SVG Florals in Top-Left Corner -->
+                    <svg class="absolute top-0 left-0 w-36 h-36 sm:w-48 sm:h-48 pointer-events-none" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 68 C25 50, 48 48, 62 58 C45 68, 28 72, 12 68 Z" fill="#9fb094" fill-opacity="0.32"/>
+                        <path d="M68 12 C50 25, 48 48, 58 62 C68 45, 72 28, 68 12 Z" fill="#9fb094" fill-opacity="0.32"/>
+                        <path d="M22 105 C32 86, 52 82, 66 90 C52 102, 36 108, 22 105 Z" fill="#b4bfa3" fill-opacity="0.28"/>
+                        <path d="M105 22 C86 32, 82 52, 90 66 C102 52, 108 36, 105 22 Z" fill="#b4bfa3" fill-opacity="0.28"/>
+                        <circle cx="38" cy="38" r="26" fill="#e8c8c3" fill-opacity="0.35"/>
+                        <circle cx="38" cy="38" r="18" fill="#f4dfd9" fill-opacity="0.55"/>
+                        <circle cx="76" cy="28" r="16" fill="#e5c3bc" fill-opacity="0.32"/>
+                        <circle cx="28" cy="76" r="16" fill="#e5c3bc" fill-opacity="0.32"/>
+                        <path d="M18 38 C28 24, 48 24, 58 38 C48 52, 28 52, 18 38 Z" stroke="#B8860B" stroke-width="0.9" stroke-opacity="0.65"/>
+                        <path d="M38 18 C52 28, 52 48, 38 58 C24 48, 24 28, 38 18 Z" stroke="#B8860B" stroke-width="0.9" stroke-opacity="0.65"/>
+                        <circle cx="38" cy="38" r="4.5" fill="#5C1A1B" fill-opacity="0.75"/>
+                        <circle cx="76" cy="28" r="2.8" fill="#B8860B" fill-opacity="0.7"/>
+                        <circle cx="28" cy="76" r="2.8" fill="#B8860B" fill-opacity="0.7"/>
+                    </svg>
+
+                    <!-- Subtle Corner Gold Filigree -->
+                    <svg class="absolute top-0 right-0 w-20 h-20 text-[#B8860B] opacity-40 pointer-events-none transform scale-x-[-1]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4 4 C45 4, 75 20, 95 45 C70 30, 42 22, 4 22 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <path d="M4 4 C4 45, 20 75, 45 95 C30 70, 22 42, 22 4 Z" fill="currentColor" fill-opacity="0.25"/>
+                    </svg>
+                    <svg class="absolute bottom-0 right-0 w-24 h-24 text-[#B8860B] opacity-40 pointer-events-none transform scale-[-1]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4 4 C45 4, 75 20, 95 45 C70 30, 42 22, 4 22 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <path d="M4 4 C4 45, 20 75, 45 95 C30 70, 22 42, 22 4 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <circle cx="20" cy="20" r="3.5" fill="#5C1A1B"/>
+                    </svg>
+                    <svg class="absolute bottom-0 left-0 w-20 h-20 text-[#B8860B] opacity-40 pointer-events-none transform scale-y-[-1]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4 4 C45 4, 75 20, 95 45 C70 30, 42 22, 4 22 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <path d="M4 4 C4 45, 20 75, 45 95 C30 70, 22 42, 22 4 Z" fill="currentColor" fill-opacity="0.25"/>
+                    </svg>
+
+                    <!-- Top Auspicious Invocation & Ganesha -->
+                    <div class="w-full flex flex-col items-center">
+                        <p class="font-serif-classic text-maroon text-sm sm:text-base font-semibold tracking-[0.16em] uppercase mb-3 flex items-center justify-center gap-2">
+                            <span class="text-base sm:text-lg">ॐ</span>
+                            <span>JAI GURU JI</span>
+                            <span class="text-base sm:text-lg">ੴ</span>
+                        </p>
+
+                        <!-- Clear & Crisp Traditional Lord Ganesha Calligraphic Emblem -->
+                        <div class="my-1 text-maroon" aria-label="Lord Ganesha Emblem">
+                            <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Top Mukut / Sacred Crown -->
+                                <path d="M60 10 L56 17 L64 17 Z" fill="#B88E40"/>
+                                <path d="M48 22 C52 17, 68 17, 72 22" stroke="#5B131C" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M43 28 C50 22, 70 22, 77 28" stroke="#5B131C" stroke-width="2.8" stroke-linecap="round"/>
+                                <circle cx="60" cy="21" r="1.8" fill="#B88E40"/>
+
+                                <!-- Forehead Arch & Sacred Tilak -->
+                                <path d="M42 36 C48 29, 72 29, 78 36" stroke="#5B131C" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M57 31 L57 37 M60 30 L60 38 M63 31 L63 37" stroke="#B88E40" stroke-width="1.6" stroke-linecap="round"/>
+                                <circle cx="60" cy="39" r="1.4" fill="#5B131C"/>
+
+                                <!-- Expressive Eyes -->
+                                <path d="M48 43 Q52 40.5 55 43" stroke="#5B131C" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M65 43 Q68 40.5 72 43" stroke="#5B131C" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Large Traditional Ears -->
+                                <path d="M40 37 C26 34, 21 48, 29 59 C33 64, 38 62, 41 56" stroke="#5B131C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M35 42 C29 42, 27 49, 32 54" stroke="#B88E40" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M80 37 C94 34, 99 48, 91 59 C87 64, 82 62, 79 56" stroke="#5B131C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M85 42 C91 42, 93 49, 88 54" stroke="#B88E40" stroke-width="1.5" stroke-linecap="round"/>
+
+                                <!-- Graceful Left-Curved Trunk & Tusks -->
+                                <path d="M56 46 C57 58, 55 68, 45 73 C38 76, 32 72, 34 66 C35 62, 40 62, 41 66" stroke="#5B131C" stroke-width="3.6" stroke-linecap="round"/>
+                                <path d="M64 47 C67 55, 66 63, 61 68" stroke="#5B131C" stroke-width="2.4" stroke-linecap="round"/>
+                                <!-- Right Tusk (Ekadanta) & Left Broken Tusk -->
+                                <path d="M66 56 L73 59" stroke="#B88E40" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M52 56 L48 58" stroke="#B88E40" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Sacred Belly & Janeu (Sacred Thread) -->
+                                <path d="M37 74 C31 84, 38 95, 55 95" stroke="#5B131C" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M81 71 C90 81, 84 95, 65 95" stroke="#5B131C" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M47 77 C56 83, 66 86, 75 88" stroke="#B88E40" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2"/>
+
+                                <!-- Lotus Pedestal Base -->
+                                <path d="M34 101 Q60 97 86 101" stroke="#5B131C" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M46 101 C50 107, 56 107, 60 101 C64 107, 70 107, 74 101" stroke="#B88E40" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="60" cy="108" r="1.8" fill="#5B131C"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Centerpiece: Title, Couple Names & Date -->
+                    <div class="my-4 w-full flex flex-col items-center">
+                        <p class="font-cinzel text-gold text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase mb-2">
+                            WEDDING INVITATION
+                        </p>
+
+                        <!-- Ornamental Thin Gold Rule -->
+                        <div class="w-28 h-[1px] bg-gradient-to-r from-transparent via-[#B8860B] to-transparent my-2" aria-hidden="true"></div>
+
+                        <!-- Couple Names -->
+                        <div class="my-3 sm:my-5">
+                            <h1 class="font-script text-maroon text-5xl sm:text-7xl leading-none">
+                                Siddharth
+                            </h1>
+                            <p class="font-serif-classic italic text-gold text-2xl sm:text-3xl my-1">
+                                &amp;
+                            </p>
+                            <h2 class="font-script text-maroon text-5xl sm:text-7xl leading-none">
+                                Sakshi
+                            </h2>
+                        </div>
+
+                        <!-- Ornamental Lotus Divider -->
+                        <div class="my-2 flex items-center justify-center text-maroon/85" aria-hidden="true">
+                            <svg class="w-48 sm:w-56 h-5" viewBox="0 0 240 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="10" y1="12" x2="96" y2="12" stroke="currentColor" stroke-width="1.2"/>
+                                <line x1="144" y1="12" x2="230" y2="12" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M102 12 C108 7, 113 5, 116 12 C113 19, 108 17, 102 12 Z" fill="currentColor"/>
+                                <path d="M138 12 C132 7, 127 5, 124 12 C127 19, 132 17, 138 12 Z" fill="currentColor"/>
+                                <circle cx="120" cy="12" r="2.5" fill="#B8860B"/>
+                            </svg>
+                        </div>
+
+                        <!-- Date -->
+                        <p class="font-serif-classic text-ink text-base sm:text-xl font-semibold tracking-[0.14em] uppercase mt-2">
+                            SUNDAY, 13TH DECEMBER, 2026
+                        </p>
+                    </div>
+
+                    <!-- Bottom Animated Scroll Indicator -->
+                    <a href="#main-invite-section" class="no-print mt-4 pt-2 inline-flex flex-col items-center text-gold hover:text-maroon transition-colors group" aria-label="Scroll down to view wedding invitation details">
+                        <span class="font-cinzel text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] uppercase mb-1.5">
+                            SCROLL DOWN
+                        </span>
+                        <svg class="w-5 h-5 animate-scroll-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                            <polyline points="6 14 12 20 18 14" opacity="0.45"></polyline>
+                        </svg>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: MAIN WEDDING INVITATION CARD                   -->
+    <!-- ========================================================= -->
+    <section id="main-invite-section" class="page-section w-full min-h-screen flex flex-col items-center justify-center py-8 sm:py-14" aria-label="Wedding Ceremony Details">
+        <main id="main-invite" class="invitation-card scroll-reveal w-full max-w-[650px] rounded-sm p-3 sm:p-5">
+            
+            <!-- Subtle Center Mandala Watermark (Inline SVG) -->
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.065]" aria-hidden="true">
+                <svg class="w-[520px] h-[520px] sm:w-[600px] sm:h-[600px] text-[#5C1A1B]" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+                    <circle cx="200" cy="200" r="175" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="200" cy="200" r="145" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="200" cy="200" r="110" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/>
+                    <circle cx="200" cy="200" r="75" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="200" cy="200" r="40" stroke="currentColor" stroke-width="1.5"/>
+                    <g stroke="currentColor" stroke-width="1">
+                        <path d="M200 10 C220 55, 220 95, 200 125 C180 95, 180 55, 200 10 Z"/>
+                        <path d="M200 390 C220 345, 220 305, 200 275 C180 305, 180 345, 200 390 Z"/>
+                        <path d="M10 200 C55 180, 95 180, 125 200 C95 220, 55 220, 10 200 Z"/>
+                        <path d="M390 200 C345 180, 305 180, 275 200 C305 220, 345 220, 390 200 Z"/>
+                        <path d="M65 65 C105 85, 135 115, 147 147 C115 135, 85 105, 65 65 Z"/>
+                        <path d="M335 335 C295 315, 265 285, 253 253 C285 265, 315 295, 335 335 Z"/>
+                        <path d="M335 65 C315 105, 285 135, 253 147 C265 115, 295 85, 335 65 Z"/>
+                        <path d="M65 335 C85 295, 115 265, 147 253 C135 285, 105 315, 65 335 Z"/>
+                    </g>
+                    <circle cx="200" cy="200" r="160" stroke="currentColor" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/>
+                    <circle cx="200" cy="200" r="92" stroke="currentColor" stroke-width="2.5" stroke-dasharray="1 10" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Double-Bordered Gold Frame -->
+            <div class="outer-frame">
+                <div class="inner-frame px-4 py-7 sm:px-10 sm:py-10 text-center">
+
+                    <!-- Soft Pastel Watercolor-Style SVG Florals in Top-Left Corner -->
+                    <svg class="absolute top-0 left-0 w-32 h-32 sm:w-40 sm:h-40 pointer-events-none" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M10 60 C22 44, 42 42, 54 50 C40 60, 24 64, 10 60 Z" fill="#9fb094" fill-opacity="0.3"/>
+                        <path d="M60 10 C44 22, 42 42, 50 54 C60 40, 64 24, 60 10 Z" fill="#9fb094" fill-opacity="0.3"/>
+                        <circle cx="34" cy="34" r="22" fill="#e8c8c3" fill-opacity="0.35"/>
+                        <circle cx="34" cy="34" r="15" fill="#f4dfd9" fill-opacity="0.55"/>
+                        <circle cx="68" cy="24" r="14" fill="#e5c3bc" fill-opacity="0.3"/>
+                        <circle cx="24" cy="68" r="14" fill="#e5c3bc" fill-opacity="0.3"/>
+                        <path d="M16 34 C25 22, 43 22, 52 34 C43 46, 25 46, 16 34 Z" stroke="#B8860B" stroke-width="0.85" stroke-opacity="0.6"/>
+                        <path d="M34 16 C46 25, 46 43, 34 52 C22 43, 22 25, 34 16 Z" stroke="#B8860B" stroke-width="0.85" stroke-opacity="0.6"/>
+                        <circle cx="34" cy="34" r="4" fill="#5C1A1B" fill-opacity="0.75"/>
+                        <circle cx="68" cy="24" r="2.5" fill="#B8860B" fill-opacity="0.7"/>
+                        <circle cx="24" cy="68" r="2.5" fill="#B8860B" fill-opacity="0.7"/>
+                    </svg>
+
+                    <!-- Top Right Subtle Gold Corner Accent -->
+                    <svg class="absolute top-0 right-0 w-20 h-20 sm:w-24 sm:h-24 text-[#B8860B] opacity-40 pointer-events-none transform scale-x-[-1]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4 4 C45 4, 75 20, 95 45 C70 30, 42 22, 4 22 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <path d="M4 4 C4 45, 20 75, 45 95 C30 70, 22 42, 22 4 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <circle cx="20" cy="20" r="3.5" fill="#5C1A1B"/>
+                    </svg>
+
+                    <!-- Bottom Left & Bottom Right Subtle Corner Accents -->
+                    <svg class="absolute bottom-0 left-0 w-16 h-16 sm:w-20 sm:h-20 text-[#B8860B] opacity-35 pointer-events-none transform scale-y-[-1]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4 4 C45 4, 75 20, 95 45 C70 30, 42 22, 4 22 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <path d="M4 4 C4 45, 20 75, 45 95 C30 70, 22 42, 22 4 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <circle cx="20" cy="20" r="3.5" fill="#5C1A1B"/>
+                    </svg>
+                    <svg class="absolute bottom-0 right-0 w-16 h-16 sm:w-20 sm:h-20 text-[#B8860B] opacity-35 pointer-events-none transform scale-[-1]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4 4 C45 4, 75 20, 95 45 C70 30, 42 22, 4 22 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <path d="M4 4 C4 45, 20 75, 45 95 C30 70, 22 42, 22 4 Z" fill="currentColor" fill-opacity="0.25"/>
+                        <circle cx="20" cy="20" r="3.5" fill="#5C1A1B"/>
+                    </svg>
+
+                    <!-- 1. TOP INVOCATION & LORD GANESHA -->
+                    <header class="relative flex flex-col items-center">
+                        
+                        <!-- Side Hanging Traditional Tassel Lines -->
+                        <div class="hidden sm:block absolute left-2 top-0 text-maroon opacity-85" aria-hidden="true">
+                            <svg width="24" height="135" viewBox="0 0 24 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="7" y1="0" x2="7" y2="72" stroke="currentColor" stroke-width="1.3"/>
+                                <line x1="12" y1="0" x2="12" y2="82" stroke="currentColor" stroke-width="1.6"/>
+                                <line x1="17" y1="0" x2="17" y2="72" stroke="currentColor" stroke-width="1.3"/>
+                                <circle cx="7" cy="76" r="1.8" fill="currentColor"/>
+                                <circle cx="17" cy="76" r="1.8" fill="currentColor"/>
+                                <circle cx="12" cy="94" r="3" fill="currentColor"/>
+                                <circle cx="12" cy="87" r="1.8" fill="currentColor"/>
+                                <circle cx="12" cy="101" r="1.8" fill="currentColor"/>
+                                <circle cx="5" cy="94" r="1.8" fill="currentColor"/>
+                                <circle cx="19" cy="94" r="1.8" fill="currentColor"/>
+                                <circle cx="7" cy="89" r="1.5" fill="currentColor"/>
+                                <circle cx="17" cy="89" r="1.5" fill="currentColor"/>
+                                <circle cx="7" cy="99" r="1.5" fill="currentColor"/>
+                                <circle cx="17" cy="99" r="1.5" fill="currentColor"/>
+                                <circle cx="12" cy="114" r="2.2" fill="currentColor"/>
+                                <circle cx="12" cy="109" r="1.3" fill="currentColor"/>
+                                <circle cx="12" cy="119" r="1.3" fill="currentColor"/>
+                                <circle cx="7" cy="114" r="1.3" fill="currentColor"/>
+                                <circle cx="17" cy="114" r="1.3" fill="currentColor"/>
+                                <circle cx="12" cy="126" r="1.6" fill="currentColor"/>
+                            </svg>
+                        </div>
+
+                        <div class="hidden sm:block absolute right-2 top-0 text-maroon opacity-85" aria-hidden="true">
+                            <svg width="24" height="135" viewBox="0 0 24 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="7" y1="0" x2="7" y2="72" stroke="currentColor" stroke-width="1.3"/>
+                                <line x1="12" y1="0" x2="12" y2="82" stroke="currentColor" stroke-width="1.6"/>
+                                <line x1="17" y1="0" x2="17" y2="72" stroke="currentColor" stroke-width="1.3"/>
+                                <circle cx="7" cy="76" r="1.8" fill="currentColor"/>
+                                <circle cx="17" cy="76" r="1.8" fill="currentColor"/>
+                                <circle cx="12" cy="94" r="3" fill="currentColor"/>
+                                <circle cx="12" cy="87" r="1.8" fill="currentColor"/>
+                                <circle cx="12" cy="101" r="1.8" fill="currentColor"/>
+                                <circle cx="5" cy="94" r="1.8" fill="currentColor"/>
+                                <circle cx="19" cy="94" r="1.8" fill="currentColor"/>
+                                <circle cx="7" cy="89" r="1.5" fill="currentColor"/>
+                                <circle cx="17" cy="89" r="1.5" fill="currentColor"/>
+                                <circle cx="7" cy="99" r="1.5" fill="currentColor"/>
+                                <circle cx="17" cy="99" r="1.5" fill="currentColor"/>
+                                <circle cx="12" cy="114" r="2.2" fill="currentColor"/>
+                                <circle cx="12" cy="109" r="1.3" fill="currentColor"/>
+                                <circle cx="12" cy="119" r="1.3" fill="currentColor"/>
+                                <circle cx="7" cy="114" r="1.3" fill="currentColor"/>
+                                <circle cx="17" cy="114" r="1.3" fill="currentColor"/>
+                                <circle cx="12" cy="126" r="1.6" fill="currentColor"/>
+                            </svg>
+                        </div>
+
+                        <!-- Top Religious Invocation -->
+                        <p class="font-serif-classic text-maroon text-sm sm:text-base font-semibold tracking-[0.14em] uppercase mb-3 flex items-center justify-center gap-2">
+                            <span class="text-base sm:text-lg">ॐ</span>
+                            <span>JAI GURU JI</span>
+                            <span class="text-base sm:text-lg">ੴ</span>
+                        </p>
+
+                        <!-- Clear & Crisp Traditional Lord Ganesha Calligraphic Emblem -->
+                        <div class="my-1 text-maroon" aria-label="Lord Ganesha Emblem">
+                            <svg class="w-16 h-16 sm:w-20 sm:h-20 mx-auto" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Top Mukut / Sacred Crown -->
+                                <path d="M60 10 L56 17 L64 17 Z" fill="#B88E40"/>
+                                <path d="M48 22 C52 17, 68 17, 72 22" stroke="#5B131C" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M43 28 C50 22, 70 22, 77 28" stroke="#5B131C" stroke-width="2.8" stroke-linecap="round"/>
+                                <circle cx="60" cy="21" r="1.8" fill="#B88E40"/>
+
+                                <!-- Forehead Arch & Sacred Tilak -->
+                                <path d="M42 36 C48 29, 72 29, 78 36" stroke="#5B131C" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M57 31 L57 37 M60 30 L60 38 M63 31 L63 37" stroke="#B88E40" stroke-width="1.6" stroke-linecap="round"/>
+                                <circle cx="60" cy="39" r="1.4" fill="#5B131C"/>
+
+                                <!-- Expressive Eyes -->
+                                <path d="M48 43 Q52 40.5 55 43" stroke="#5B131C" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M65 43 Q68 40.5 72 43" stroke="#5B131C" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Large Traditional Ears -->
+                                <path d="M40 37 C26 34, 21 48, 29 59 C33 64, 38 62, 41 56" stroke="#5B131C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M35 42 C29 42, 27 49, 32 54" stroke="#B88E40" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M80 37 C94 34, 99 48, 91 59 C87 64, 82 62, 79 56" stroke="#5B131C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M85 42 C91 42, 93 49, 88 54" stroke="#B88E40" stroke-width="1.5" stroke-linecap="round"/>
+
+                                <!-- Graceful Left-Curved Trunk & Tusks -->
+                                <path d="M56 46 C57 58, 55 68, 45 73 C38 76, 32 72, 34 66 C35 62, 40 62, 41 66" stroke="#5B131C" stroke-width="3.6" stroke-linecap="round"/>
+                                <path d="M64 47 C67 55, 66 63, 61 68" stroke="#5B131C" stroke-width="2.4" stroke-linecap="round"/>
+                                <!-- Right Tusk (Ekadanta) & Left Broken Tusk -->
+                                <path d="M66 56 L73 59" stroke="#B88E40" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M52 56 L48 58" stroke="#B88E40" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Sacred Belly & Janeu (Sacred Thread) -->
+                                <path d="M37 74 C31 84, 38 95, 55 95" stroke="#5B131C" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M81 71 C90 81, 84 95, 65 95" stroke="#5B131C" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M47 77 C56 83, 66 86, 75 88" stroke="#B88E40" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2"/>
+
+                                <!-- Lotus Pedestal Base -->
+                                <path d="M34 101 Q60 97 86 101" stroke="#5B131C" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M46 101 C50 107, 56 107, 60 101 C64 107, 70 107, 74 101" stroke="#B88E40" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="60" cy="108" r="1.8" fill="#5B131C"/>
+                            </svg>
+                        </div>
+
+                        <!-- Sanskrit Shloka in Devanagari -->
+                        <div class="mt-2 mb-5 text-maroon">
+                            <p class="font-devanagari text-sm sm:text-base font-semibold tracking-wide mb-1">
+                                श्री गणेशाय नमः
+                            </p>
+                            <p class="font-devanagari text-xs sm:text-[13px] leading-relaxed font-medium text-maroon/95 max-w-md mx-auto">
+                                ॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः<br class="sm:hidden">
+                                निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+                            </p>
+                        </div>
+                    </header>
+
+                    <!-- 2. HOSTS & INVITATION TEXT -->
+                    <section class="mt-2">
+                        <h2 class="font-serif-classic italic font-semibold text-maroon text-2xl sm:text-[32px] leading-tight tracking-wide mb-2">
+                            Smt. Komal &amp; Sh. Mangal Krishna Kohli
+                        </h2>
+
+                        <p class="font-sans-clean text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] text-ink uppercase leading-relaxed max-w-md mx-auto mt-2">
+                            SOLICIT YOUR GRACIOUS PRESENCE AND BLESSINGS<br>
+                            ON THE AUSPICIOUS OCCASION OF THE
+                        </p>
+
+                        <h1 class="font-serif-classic text-maroon text-xl sm:text-2xl font-bold tracking-[0.18em] uppercase my-2">
+                            WEDDING CEREMONY
+                        </h1>
+
+                        <p class="font-sans-clean text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] text-ink uppercase">
+                            OF THEIR BELOVED SON
+                        </p>
+                    </section>
+
+                    <!-- 3. GROOM & BRIDE -->
+                    <section class="my-5 sm:my-6">
+                        <!-- Groom -->
+                        <div>
+                            <p class="font-script text-maroon text-5xl sm:text-6xl leading-none py-1 drop-shadow-[0_1px_1px_rgba(92,26,27,0.08)]">
+                                Siddharth
+                            </p>
+                            <p class="font-sans-clean text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.1em] text-ink-muted uppercase mt-1">
+                                (GRAND S/O LATE SMT. RAJ RANI &amp; LATE SH. SHYAM LAL KOHLI)
+                            </p>
+                        </div>
+
+                        <!-- Connector -->
+                        <p class="font-serif-classic text-maroon text-sm sm:text-base font-bold tracking-[0.22em] uppercase my-3">
+                            WITH
+                        </p>
+
+                        <!-- Bride -->
+                        <div>
+                            <p class="font-script text-maroon text-5xl sm:text-6xl leading-none py-1 drop-shadow-[0_1px_1px_rgba(92,26,27,0.08)]">
+                                Sakshi
+                            </p>
+                            <p class="font-sans-clean text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.1em] text-ink-muted uppercase mt-1">
+                                (D/O SMT. RACHNA &amp; SH. SANJAY SAXENA)
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Ornamental Traditional Lotus Divider -->
+                    <div class="my-5 flex items-center justify-center text-maroon" aria-hidden="true">
+                        <svg class="w-64 sm:w-80 h-6" viewBox="0 0 320 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="10" y1="12" x2="128" y2="12" stroke="currentColor" stroke-width="1.4"/>
+                            <line x1="192" y1="12" x2="310" y2="12" stroke="currentColor" stroke-width="1.4"/>
+                            <circle cx="24" cy="12" r="2" fill="#FAF6EE" stroke="currentColor" stroke-width="1.2"/>
+                            <circle cx="296" cy="12" r="2" fill="#FAF6EE" stroke="currentColor" stroke-width="1.2"/>
+                            <path d="M135 12 C142 6, 148 4, 152 12 C148 20, 142 18, 135 12 Z" fill="currentColor"/>
+                            <path d="M185 12 C178 6, 172 4, 168 12 C172 20, 178 18, 185 12 Z" fill="currentColor"/>
+                            <circle cx="148" cy="6" r="2.2" fill="currentColor"/>
+                            <circle cx="148" cy="18" r="2.2" fill="currentColor"/>
+                            <circle cx="172" cy="6" r="2.2" fill="currentColor"/>
+                            <circle cx="172" cy="18" r="2.2" fill="currentColor"/>
+                            <line x1="152" y1="12" x2="168" y2="12" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="160" cy="12" r="2.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+
+                    <!-- 4. DATE & PROGRAMME SCHEDULE -->
+                    <section class="max-w-md mx-auto">
+                        <h3 class="font-serif-classic text-maroon text-base sm:text-lg font-bold tracking-[0.14em] uppercase mb-3.5">
+                            ON SUNDAY, 13TH DECEMBER, 2026
+                        </h3>
+
+                        <div class="space-y-2 text-left font-sans-clean text-[11px] sm:text-xs font-semibold tracking-[0.08em] text-ink uppercase px-1 sm:px-3">
+                            <!-- Sehra Bandi -->
+                            <div class="schedule-row">
+                                <span class="whitespace-nowrap">SEHRA BANDI</span>
+                                <span class="schedule-dots" aria-hidden="true"></span>
+                                <span class="whitespace-nowrap text-maroon font-bold">1:00 P.M.</span>
+                            </div>
+
+                            <!-- Departure of Barat -->
+                            <div class="schedule-row">
+                                <span class="whitespace-nowrap">DEPARTURE OF BARAT</span>
+                                <span class="schedule-dots" aria-hidden="true"></span>
+                                <span class="whitespace-nowrap text-maroon font-bold">2:00 P.M.</span>
+                            </div>
+
+                            <!-- Reception -->
+                            <div class="schedule-row">
+                                <span class="whitespace-nowrap">RECEPTION</span>
+                                <span class="schedule-dots" aria-hidden="true"></span>
+                                <span class="whitespace-nowrap text-maroon font-bold">8:00 P.M.</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 5. VENUE DETAILS -->
+                    <section class="mt-6 pt-4 border-t border-[#B8860B]/25 max-w-md mx-auto">
+                        <p class="font-sans-clean text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-gold uppercase mb-1">
+                            VENUE:
+                        </p>
+                        <h4 class="font-serif-classic text-maroon text-lg sm:text-xl font-bold tracking-[0.12em] uppercase leading-snug">
+                            BOTANIX<br>
+                            NATURE RESORT
+                        </h4>
+                        <p class="font-sans-clean text-[10.5px] sm:text-xs font-medium tracking-[0.1em] text-ink uppercase leading-relaxed mt-0.5">
+                            NEAR DAMDAMA LAKE<br>
+                            SOHNA ROAD, GURUGRAM (HARYANA)
+                        </p>
+                    </section>
+
+                    <!-- Understated Google Maps Location Button Only -->
+                    <div class="no-print mt-6 flex items-center justify-center">
+                        <a 
+                            href="https://maps.google.com/?q=Botanix+Nature+Resort+Damdama+Lake+Sohna+Road+Gurugram" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="action-btn inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#5C1A1B] bg-[#5C1A1B] text-[#FAF6EE] font-sans-clean text-[11px] font-medium tracking-wider uppercase hover:bg-[#461314]"
+                        >
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>View Location</span>
+                        </a>
+                    </div>
+
+                    <!-- 6. SUBTLE FOOTER COMPLIMENTS -->
+                    <footer class="mt-7 pt-3.5 border-t border-[#B8860B]/20 flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-[10.5px] font-sans-clean tracking-[0.08em] text-ink-muted uppercase gap-1.5">
+                        <a 
+                            href="#cover-section" 
+                            class="no-print text-gold hover:text-maroon underline underline-offset-4 transition-colors text-[10px] tracking-widest uppercase"
+                        >
+                            ↑ Top
+                        </a>
+                        <div class="sm:ml-auto text-center sm:text-right">
+                            <p class="text-[9.5px] text-gold font-semibold tracking-[0.14em]">
+                                WITH BEST COMPLIMENTS FROM:
+                            </p>
+                            <p class="font-semibold text-maroon/95 mt-0.5">
+                                Kohli Family, Relatives &amp; Friends
+                            </p>
+                        </div>
+                    </footer>
+
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <script>
+        // Gentle scroll-reveal observer for the second invitation card
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealEl = document.querySelector('.scroll-reveal');
+            if (!revealEl) return;
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                observer.observe(revealEl);
+            } else {
+                revealEl.classList.add('is-visible');
+            }
+        });
+    </script>
 </body>
 </html>
